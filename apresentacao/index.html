@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VANTS Robotics — Apresentação Executiva</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Ambient Visual Layer -->
+  <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+  <div class="aurora aurora-1" aria-hidden="true"></div>
+  <div class="aurora aurora-2" aria-hidden="true"></div>
+  <div class="grid-overlay" aria-hidden="true"></div>
+
+  <!-- Progress Bar -->
+  <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+
+  <!-- Minimalist Corporate Header -->
+  <header class="deck-topbar">
+    <div class="brand-mark" id="brand-home" title="Voltar à capa">
+      <span class="brand-dot"></span>
+      <span>VANTS</span>
+      <span class="sub">/ ROBOTICS</span>
+    </div>
+    <div class="slide-section-pill" id="section-pill">ABERTURA</div>
+  </header>
+
+  <!-- Main 12-Slide Deck -->
+  <main class="deck" id="deck">
+
+    <!-- =====================================================================
+         SLIDE 01 — CAPA CINEMATOGRÁFICA
+         ===================================================================== -->
+    <section class="slide slide-hero" id="slide-capa"
+      data-section="ABERTURA"
+      data-title="VANTS Robotics — Capa"
+      data-notes="Abertura executiva (1 min): apresente a VANTS Robotics como uma empresa focada em tornar robótica e visão computacional acessíveis, sem luvas nem sensores caros. Destaque os 3 pilares na base antes de avançar.">
+      <div class="hero-bg" style="background-image: url('assets/hero_hand.jpg');"></div>
+      <div class="hero-scrim"></div>
+      <div class="hero-content">
+        <div class="hero-badge anim d1">
+          <span class="live-dot"></span>
+          <span>VANTS ROBOTICS · VISÃO COMPUTACIONAL &amp; ROBÓTICA</span>
+        </div>
+
+        <h1 class="hero-title anim d2">
+          Mão robótica controlada por <span class="grad">visão computacional.</span>
+        </h1>
+
+        <p class="hero-sub anim d3">
+          Transformamos gestos humanos e comandos de voz em movimentos robóticos precisos — usando apenas uma câmera comum, software aberto e hardware modular.
+        </p>
+
+        <div class="hero-pills anim d4">
+          <div class="hero-pill">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/></svg>
+            <span>Leitura 3D sem luvas ou sensores</span>
+          </div>
+          <div class="hero-pill">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg>
+            <span>Voz 100% offline + IA integrada</span>
+          </div>
+          <div class="hero-pill">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+            <span>Hardware modular impresso em 3D</span>
+          </div>
+        </div>
+
+        <div class="hero-cta-row anim d5">
+          <button class="btn-primary" id="btn-start" type="button">
+            <span>Iniciar apresentação</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </button>
+          <span class="hero-hint">Teclas ← → · F Tela cheia · O Índice</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SLIDE 02 — SOBRE A VANTS
+         ===================================================================== -->
+    <section class="slide" id="slide-sobre"
+      data-section="01 / SOBRE A VANTS"
+      data-title="Quem somos"
+      data-notes="Quem somos (1,5 min): reforce o posicionamento de empresa de tecnologia. Mostre o propósito 'Perceber, Processar, Agir' e destaque que eliminamos o custo proibitivo dos kits importados.">
+      <div class="slide-inner">
+        <div class="slide-head anim d1">
+          <div class="eyebrow">01 · Sobre a empresa</div>
+          <h2 class="slide-title">Tecnologia robótica desenhada para <span class="grad">uso real.</span></h2>
+          <p class="slide-subtitle">A VANTS Robotics desenvolve plataformas acessíveis que aproximam pessoas, software e hardware em tempo real.</p>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-left anim d2">
+            <div class="card highlight purpose-banner">
+              <div class="card-kicker">PROPÓSITO VANTS</div>
+              <div class="purpose-words">
+                <span>Perceber.</span>
+                <span>Processar.</span>
+                <span>Agir.</span>
+              </div>
+              <p style="font-size:14px; color:var(--text-secondary); line-height:1.45;">
+                Uma mão humana em frente à câmera orienta o protótipo físico com fluidez, segurança e resposta imediata.
+              </p>
+            </div>
+
+            <div class="kpi-strip">
+              <div class="kpi-box">
+                <div class="kpi-val" data-count="100" data-suffix="%">100%</div>
+                <div class="kpi-lbl">Sem sensores ou luvas no corpo</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-val" data-count="23" data-suffix=" eixos">23 eixos</div>
+                <div class="kpi-lbl">Mão (6) + Cabeça humanoide (17)</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-val" data-count="100" data-suffix="%">100%</div>
+                <div class="kpi-lbl">Operação local e voz offline</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="about-right">
+            <div class="card anim d3">
+              <div class="card-kicker">MISSÃO</div>
+              <div class="card-title">Democratizar a robótica inteligente</div>
+              <ul class="topic-list">
+                <li>Substituir equipamentos caros e fechados por <strong>kits acessíveis e replicáveis</strong>.</li>
+                <li>Entregar uma plataforma pronta para demonstrar, programar e evoluir.</li>
+              </ul>
+            </div>
+
+            <div class="card anim d4">
+              <div class="card-kicker">PILARES TECNOLÓGICOS</div>
+              <div class="card-title">Três frentes integradas em um só sistema</div>
+              <ul class="topic-list">
+                <li><strong>Visão Computacional 3D:</strong> leitura de gestos e expressões via webcam comum.</li>
+                <li><strong>Voz Offline &amp; IA:</strong> comandos em português sem depender de internet.</li>
+                <li><strong>Hardware Modular 3D:</strong> peças substituíveis e manutenção simplificada.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SLIDE 03 — DOR DO MERCADO
+         ===================================================================== -->
+    <section class="slide" id="slide-mercado"
+      data-section="02 / DOR DO MERCADO"
+      data-title="Dores e necessidades do mercado"
+      data-notes="Dor do mercado (2 min): leia linha por linha conectando cada perfil à entrega da VANTS. Mostre que o produto nasceu para resolver gargalos reais de orçamento, tempo e engajamento.">
+      <div class="slide-inner">
+        <div class="slide-head anim d1">
+          <div class="eyebrow">02 · Problema &amp; Oportunidade</div>
+          <h2 class="slide-title">Onde o mercado atual <span class="grad">trava</span> — e como resolvemos.</h2>
+          <p class="slide-subtitle">Três perfis enfrentam barreiras claras para adotar robótica prática no dia a dia.</p>
+        </div>
+
+        <div class="matrix-wrap anim d2">
+          <div class="matrix-row matrix-header">
+            <div>Perfil</div>
+            <div>Dor Atual</div>
+            <div>Entrega VANTS</div>
+          </div>
+
+          <div class="matrix-row anim d3">
+            <div class="matrix-who">
+              <div class="matrix-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/></svg>
+              </div>
+              <span>Instituições &amp; Labs</span>
+            </div>
+            <div class="matrix-pain">
+              <span class="dot-warn"></span>
+              <span>Orçamento restrito e kits importados caros obrigam vários grupos a dividir um único robô.</span>
+            </div>
+            <div class="matrix-gain">
+              <span class="dot-ok"></span>
+              <span><strong>Kits de custo acessível</strong> e manutenção simples para equipar múltiplas bancadas.</span>
+            </div>
+          </div>
+
+          <div class="matrix-row anim d4">
+            <div class="matrix-who">
+              <div class="matrix-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>
+              </div>
+              <span>Instrutores &amp; Técnicos</span>
+            </div>
+            <div class="matrix-pain">
+              <span class="dot-warn"></span>
+              <span>Montar e calibrar câmera, sensores e motores consome tempo valioso antes da prática começar.</span>
+            </div>
+            <div class="matrix-gain">
+              <span class="dot-ok"></span>
+              <span><strong>Kit pronto com calibração guiada</strong> e roteiro reutilizável em diversas sessões.</span>
+            </div>
+          </div>
+
+          <div class="matrix-row anim d5">
+            <div class="matrix-who">
+              <div class="matrix-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+              </div>
+              <span>Usuários &amp; Praticantes</span>
+            </div>
+            <div class="matrix-pain">
+              <span class="dot-warn"></span>
+              <span>Apenas assistir a demonstrações impede testar o próprio código e entender a resposta física.</span>
+            </div>
+            <div class="matrix-gain">
+              <span class="dot-ok"></span>
+              <span><strong>Código aberto em Python</strong> para alterar comandos e ver mão ou cabeça reagirem na hora.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SLIDE 04 — O DESAFIO TÉCNICO
+         ===================================================================== -->
+    <section class="slide" id="slide-desafio"
+      data-section="03 / O DESAFIO"
+      data-title="O desafio técnico"
+      data-notes="O desafio (1,5 min): explique de forma super intuitiva os 3 passos — Captar, Interpretar e Transmitir. Destaque que estabilidade e proteção dos motores são o coração da confiabilidade.">
+      <div class="slide-inner">
+        <div class="slide-head anim d1">
+          <div class="eyebrow">03 · Desafio de Engenharia</div>
+          <h2 class="slide-title">Do gesto humano à ação mecânica, <span class="grad">sem ruído.</span></h2>
+          <p class="slide-subtitle">Como converter o que uma câmera comum enxerga em movimento preciso, estável e seguro?</p>
+        </div>
+
+        <div class="steps-3">
+          <div class="card step-card anim d2">
+            <div class="step-num-row">
+              <span class="step-num">01</span>
+              <span class="step-badge">ENTRADA</span>
+            </div>
+            <div class="card-title">Captar</div>
+            <ul class="topic-list">
+              <li>Leitura contínua da mão e do rosto por <strong>webcam convencional</strong>.</li>
+              <li>Dispensa luvas, pulseiras ou sensores acoplados ao usuário.</li>
+              <li>Funciona em diferentes condições reais de iluminação.</li>
+            </ul>
+          </div>
+
+          <div class="card highlight step-card anim d3">
+            <div class="step-num-row">
+              <span class="step-num">02</span>
+              <span class="step-badge">PROCESSAMENTO</span>
+            </div>
+            <div class="card-title">Interpretar</div>
+            <ul class="topic-list">
+              <li>Mapeamento em <strong>tempo real</strong> de articulações e expressões.</li>
+              <li>Cálculo proporcional de abertura para cada dedo individual.</li>
+              <li>Suavização inteligente que elimina tremores na leitura.</li>
+            </ul>
+          </div>
+
+          <div class="card step-card anim d4">
+            <div class="step-num-row">
+              <span class="step-num">03</span>
+              <span class="step-badge">ATUAÇÃO</span>
+            </div>
+            <div class="card-title">Transmitir</div>
+            <ul class="topic-list">
+              <li>Envio instantâneo dos ângulos calibrados para os motores.</li>
+              <li>Sincronia entre gestos, voz offline e respostas do robô.</li>
+              <li>Proteção elétrica ativa e <strong>parada imediata</strong> de segurança.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="bottom-callout anim d5">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--accent-cyan);flex-shrink:0;"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <span><strong>Prioridade de engenharia:</strong> rastreamento estável, calibração individual por dedo e proteção contínua dos servos.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SLIDE 05 — PLATAFORMA DE HARDWARE 3D
+         ===================================================================== -->
+    <section class="slide" id="slide-hardware"
+      data-section="04 / ENGENHARIA 3D"
+      data-title="Plataforma modular 3D"
+      data-notes="Engenharia 3D (2 min): clique nas imagens se quiser dar zoom na tela cheia. Explique que a mesma plataforma controla tanto a mão/antebraço (6 servos) quanto a cabeça humanoide (17 servos).">
+      <div class="slide-inner">
+        <div class="slide-head anim d1">
+          <div class="eyebrow">04 · Hardware Modular</div>
+          <h2 class="slide-title">Duas estruturas em 3D. <span class="grad">Um único ecossistema.</span></h2>
+          <p class="slide-subtitle">Mecânica impressa em PLA de fácil reposição, projetada para operar de forma independente ou integrada.</p>
+        </div>
+
+        <div class="hardware-grid">
+          <div class="card hw-card anim d2">
+            <div class="hw-img-wrap" data-zoom>
+              <img src="assets/cad_mao.jpg" alt="Modelo 3D do antebraço, pulso e mão robótica" />
+              <span class="hw-tag">6 SERVOS ATIVOS</span>
+              <span class="zoom-badge">Clique para ampliar</span>
+            </div>
+            <div>
+              <div class="card-kicker">MÓDULO PRINCIPAL</div>
+              <div class="card-title">Antebraço, Pulso e Mão</div>
+              <ul class="topic-list">
+                <li><strong>5 dedos independentes</strong> com movimentação proporcional + <strong>rotação de pulso</strong>.</li>
+                <li>Controle simultâneo por visão 3D, comandos de voz offline ou painel visual.</li>
+                <li>Estrutura leve em impressão 3D com troca rápida de peças e cabos.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="card hw-card anim d3">
+            <div class="hw-img-wrap" data-zoom>
+              <img src="assets/cad_cranio.jpg" alt="Modelo 3D da cabeça humanoide" />
+              <span class="hw-tag">17 SERVOS ATIVOS</span>
+              <span class="zoom-badge">Clique para ampliar</span>
+            </div>
+            <div>
+              <div class="card-kicker">MÓDULO DE EXPANSÃO</div>
+              <div class="card-title">Cabeça Humanoide Interativa</div>
+              <ul class="topic-list">
+                <li>Articulação completa de <strong>olhos, pálpebras, sobrancelhas, maxilar e pescoço</strong>.</li>
+                <li>Espelhamento de expressões faciais captadas pela câmera em tempo real.</li>
+                <li>Fala sintetizada em português sincronizada com o movimento da boca.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SLIDE 06 — COMO O SISTEMA FUNCIONA (PIPELINE INTERATIVO)
+         ===================================================================== -->
+    <section class="slide" id="slide-arquitetura"
+      data-section="05 / ARQUITETURA"
+      data-title="Como o sistema funciona"
+      data-notes="Arquitetura (2 min): passe o mouse ou clique em cada bloco do fluxo de 5 etapas enquanto explica do início ao fim. Mantenha simples: Python processa visão e voz; ESP32 move os servos com segurança.">
+      <div class="slide-inner">
+        <div class="slide-head anim d1">
+          <div class="eyebrow">05 · Arquitetura do Sistema</div>
+          <h2 class="slide-title">Cinco etapas conectadas em <span class="grad">tempo real.</span></h2>
+          <p class="slide-subtitle">Clique em qualquer etapa do fluxo abaixo para detalhar o papel de cada camada.</p>
+        </div>
+
+        <div class="pipeline-track anim d2">
+          <div class="pipe-node is-active" data-stage="01 · CAPTURA" data-detail="Webcam comum e microfone captam gestos, expressões faciais e comandos falados sem nenhum acessório no usuário.">
+            <span class="pipe-step">ETAPA 01</span>
+            <span class="pipe-name">Captura</span>
+            <span class="pipe-sub">Câmera &amp; microfone</span>
+          </div>
+          <div class="pipe-node" data-stage="02 · PERCEPÇÃO" data-detail="OpenCV e MediaPipe extraem pontos 3D da mão e do rosto; Vosk reconhece comandos de voz em português 100% offline.">
+            <span class="pipe-step">ETAPA 02</span>
+            <span class="pipe-name">Percepção</span>
+            <span class="pipe-sub">MediaPipe + Vosk</span>
+          </div>
+          <div class="pipe-node" data-stage="03 · INTELIGÊNCIA" data-detail="Aplicação modular em Python coordena filtros suaves, modos interativos, painel de operação e respostas por IA.">
+            <span class="pipe-step">ETAPA 03</span>
+            <span class="pipe-name">Inteligência</span>
+            <span class="pipe-sub">Python + Modos IA</span>
+          </div>
+          <div class="pipe-node" data-stage="04 · CONEXÃO" data-detail="Comunicação USB direta com placas ESP32 garante baixa latência, calibração individual e proteção contra travamentos.">
+            <span class="pipe-step">ETAPA 04</span>
+            <span class="pipe-name">Conexão</span>
+            <span class="pipe-sub">ESP32 via USB</span>
+          </div>
+          <div class="pipe-node" data-stage="05 · MOVIMENTO" data-detail="Servos executam gestos proporcionais na mão/pulso e expressões faciais com fala sincronizada na cabeça humanoide.">
+            <span class="pipe-step">ETAPA 05</span>
+            <span class="pipe-name">Movimento</span>
+            <span class="pipe-sub">Servos articulados</span>
+          </div>
+        </div>
+
+        <div class="pipe-detail-bar anim d3">
+          <span class="tag" id="pipe-detail-tag">01 · CAPTURA</span>
+          <span id="pipe-detail-text" style="flex:1;">Webcam comum e microfone captam gestos, expressões faciais e comandos falados sem nenhum acessório no usuário.</span>
+        </div>
+
+        <div class="arch-cols">
+          <div class="card anim d4">
+            <div class="card-kicker">SOFTWARE · PYTHON 3.11</div>
+            <div class="card-title">Cérebro local, modular e aberto</div>
+            <ul class="topic-list">
+              <li><strong>Visão 3D:</strong> OpenCV + MediaPipe para rastreamento de mão e face.</li>
+              <li><strong>Voz &amp; Fala:</strong> comandos offline (Vosk) e síntese vocal com sincronia labial.</li>
+              <li><strong>Operação simples:</strong> painel visual intuitivo, modos interativos e IA.</li>
+            </ul>
+          </div>
+
+          <div class="card anim d5">
+            <div class="card-kicker">ELETRÔNICA · PLACA ESP32</div>
+            <div class="card-title">Atuação precisa com proteção nativa</div>
+            <ul class="topic-list">
+              <li><strong>Duas controladoras dedicadas:</strong> uma para a mão/pulso e outra para a cabeça.</li>
+              <li><strong>Calibração sob medida:</strong> limites exatos de abertura para cada dedo.</li>
+              <li><strong>Segurança primeiro:</strong> início travado e parada imediata dos motores.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SLIDE 07 — PROTÓTIPO REAL & VALIDAÇÃO
+         ===================================================================== -->
+    <section class="slide" id="slide-prototipo"
+      data-section="06 / PRODUTO REAL"
+      data-title="Protótipo real e validação"
+      data-notes="Protótipo real (2 min): destaque que não é conceito — são fotos reais do hardware funcionando! Clique em qualquer foto para mostrar em tela cheia se a plateia quiser ver detalhes.">
+      <div class="slide-inner">
+        <div class="slide-head anim d1">
+          <div class="eyebrow">06 · Validação em Bancada</div>
+          <h2 class="slide-title">Não é conceito. <span class="grad">O protótipo já funciona.</span></h2>
+          <p class="slide-subtitle">Hardware físico integrado ao sistema em Python, câmera, voz offline e painel de controle.</p>
+        </div>
+
+        <div class="proto-layout">
+          <div class="bento-gallery anim d2">
+            <div class="bento-photo tall bento-video-card" id="reel-card" title="Clique para assistir no player de vídeo">
+              <video id="proto-reel-video" autoplay muted loop playsinline preload="metadata" poster="assets/mao_real.png">
+                <source src="assets/reel_real.mp4" type="video/mp4" />
+              </video>
+              <span class="bento-caption">● AO VIVO · Protótipo real (71966.mp4)</span>
+              <span class="zoom-badge">Abrir vídeo ↗</span>
+            </div>
+            <div class="bento-photo" data-zoom>
+              <img src="assets/cabeca_real.png" alt="Cabeça humanoide real montada" />
+              <span class="bento-caption">Cabeça humanoide</span>
+              <span class="zoom-badge">Ampliar</span>
+            </div>
+            <div class="bento-photo" data-zoom>
+              <img src="assets/bracos_real.png" alt="Bancada de montagem dos braços robóticos" />
+              <span class="bento-caption">Bancada · 2 braços 3D</span>
+              <span class="zoom-badge">Ampliar</span>
+            </div>
+          </div>
+
+          <div class="proto-cards">
+            <div class="card anim d3">
+              <div class="card-kicker">01 · SOFTWARE</div>
+              <div class="card-title">Feito em Python</div>
+              <ul class="topic-list">
+                <li>Leitura de gestos da mão e expressões pela webcam.</li>
+                <li>Código limpo, modular e fácil de personalizar.</li>
+              </ul>
+            </div>
+
+            <div class="card anim d4">
+              <div class="card-kicker">02 · INTERAÇÃO</div>
+              <div class="card-title">Voz e Modos de Uso</div>
+              <ul class="topic-list">
+                <li>Comandos de voz offline em português (Vosk).</li>
+                <li>Apresentação guiada, quiz interativo e conversa com IA.</li>
+              </ul>
+            </div>
+
+            <div class="card anim d5">
+              <div class="card-kicker">03 · CONTROLE</div>
+              <div class="card-title">Integração via ESP32</div>
+              <ul class="topic-list">
+                <li>Conexão USB estável entre computador e robô.</li>
+                <li>Movimento coordenado e responsivo dos servos.</li>
+              </ul>
+            </div>
+
+            <div class="card highlight anim d6">
+              <div class="card-kicker">04 · CONFIABILIDADE</div>
+              <div class="card-title">Segurança e Calibração</div>
+              <ul class="topic-list">
+                <li>Ajuste fino individual da abertura de cada dedo.</li>
+                <li>Início travado e parada imediata em emergência.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SLIDE 08 — VÍDEO DO PITCH (PLAYER LOCAL + TROCA RÁPIDA)
+         ===================================================================== -->
+    <section class="slide" id="slide-pitch"
+      data-section="07 / PITCH OFICIAL"
+      data-title="Vídeo oficial do Pitch"
+      data-notes="Vídeo do Pitch (3 min): clique em Play e maximize no canto inferior direito do vídeo. Quando refizerem o vídeo novo, basta substituir o arquivo apresentacao/assets/pitch.mp4 ou clicar em 'Trocar vídeo (.mp4)' aqui mesmo.">
+      <div class="slide-inner">
+        <div class="video-head-row anim d1">
+          <div class="slide-head">
+            <div class="eyebrow">07 · Apresentação Audiovisual</div>
+            <h2 class="slide-title">Pitch oficial — <span class="grad">VANTS Robotics.</span></h2>
+            <p class="slide-subtitle">Visão geral do produto, demonstração real do protótipo e tese de negócio.</p>
+          </div>
+          <div class="video-actions">
+            <div class="video-switch" role="tablist" aria-label="Selecionar vídeo">
+              <button class="vid-tab active" data-src="assets/pitch.mp4" data-label="Pitch oficial embutido: assets/pitch.mp4 (100% offline)" type="button">Pitch Oficial</button>
+              <button class="vid-tab" data-src="assets/reel_real.mp4" data-label="Reel real do protótipo: assets/reel_real.mp4 (71966.mp4 · 4K 60fps)" type="button">Vídeo Real (71966)</button>
+            </div>
+            <input type="file" id="pitch-file-input" accept="video/mp4,video/webm,video/*" hidden />
+            <button class="btn-ghost" id="btn-swap-video" type="button" title="Carregar novo vídeo do pitch sem editar código">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              <span>Outro (.mp4)</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="video-stage anim d2">
+          <video id="pitch-video" controls preload="metadata" playsinline>
+            <source src="assets/pitch.mp4" type="video/mp4" />
+            Seu navegador não suporta reprodução de vídeo MP4.
+          </video>
+        </div>
+
+        <div class="video-meta-row anim d3">
+          <span id="pitch-file-status">Pitch oficial embutido: assets/pitch.mp4 (100% offline)</span>
+          <span>·</span>
+          <span>Clique em ⛶ no player para tela cheia</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SLIDE 09 — MODELO DE NEGÓCIO & SIMULADOR INTERATIVO
+         ===================================================================== -->
+    <section class="slide" id="slide-financeiro"
+      data-section="08 / NEGÓCIO & CUSTOS"
+      data-title="Custos, margem e retorno"
+      data-notes="Financeiro (2,5 min): explique primeiro os R$ 1.000 de custo total (R$ 800 produção + R$ 200 despesas de venda) vs. R$ 1.500 de venda = R$ 500 de margem (33,3%). Depois clique nos botões de cenário (24, 30, 50, 100 kits) ao vivo!">
+      <div class="slide-inner">
+        <div class="slide-head anim d1">
+          <div class="eyebrow">08 · Viabilidade Financeira</div>
+          <h2 class="slide-title">Custo controlado. <span class="grad">Margem escalável.</span></h2>
+          <p class="slide-subtitle">Estrutura transparente por kit completo (mão, pulso, software livre e implantação orientada).</p>
+        </div>
+
+        <div class="finance-grid">
+          <div class="card anim d2">
+            <div class="card-kicker">COMPOSIÇÃO DO GASTO TOTAL</div>
+            <div class="cost-total-row">
+              <div>
+                <div class="cost-big" data-count="1000" data-prefix="R$ " data-decimals="2">R$ 1.000,00</div>
+                <div style="font-size:12.5px; color:var(--text-secondary); margin-top:4px;">Produção: R$ 800,00 · Despesas de venda: R$ 200,00</div>
+              </div>
+              <span class="step-badge">POR KIT</span>
+            </div>
+
+            <div class="cost-bars">
+              <div class="cost-item">
+                <div class="cost-item-top">
+                  <span>Materiais (6 servos, ESP32, fonte, PLA, câmera)</span>
+                  <strong>R$ 340,43</strong>
+                </div>
+                <div class="bar-bg"><div class="bar-fill" style="--w: 34%;"></div></div>
+              </div>
+
+              <div class="cost-item">
+                <div class="cost-item-top">
+                  <span>Montagem, testes e calibração</span>
+                  <strong>R$ 300,00</strong>
+                </div>
+                <div class="bar-bg"><div class="bar-fill" style="--w: 30%;"></div></div>
+              </div>
+
+              <div class="cost-item">
+                <div class="cost-item-top">
+                  <span>Tributos, entrega e implantação</span>
+                  <strong>R$ 200,00</strong>
+                </div>
+                <div class="bar-bg"><div class="bar-fill" style="--w: 20%;"></div></div>
+              </div>
+
+              <div class="cost-item">
+                <div class="cost-item-top">
+                  <span>Garantia e reserva técnica</span>
+                  <strong>R$ 159,57</strong>
+                </div>
+                <div class="bar-bg"><div class="bar-fill" style="--w: 16%;"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="finance-right">
+            <div class="unit-kpis anim d3">
+              <div class="unit-card">
+                <div class="card-kicker" style="margin-bottom:2px;">PREÇO DE VENDA</div>
+                <div class="unit-val" data-count="1500" data-prefix="R$ ">R$ 1.500</div>
+                <div class="unit-sub">Kit pronto + software</div>
+              </div>
+              <div class="unit-card accent">
+                <div class="card-kicker" style="margin-bottom:2px;">MARGEM / KIT</div>
+                <div class="unit-val" data-count="500" data-prefix="R$ ">R$ 500</div>
+                <div class="unit-sub">33,3% de margem bruta</div>
+              </div>
+              <div class="unit-card">
+                <div class="card-kicker" style="margin-bottom:2px;">EQUILÍBRIO</div>
+                <div class="unit-val" data-count="24" data-suffix=" kits">24 kits</div>
+                <div class="unit-sub">Cobre R$ 8k + R$ 3,6k/ano</div>
+              </div>
+            </div>
+
+            <div class="card sim-card anim d4">
+              <div>
+                <div class="card-kicker">SIMULADOR DE ESCALA · 1º ANO (CLIQUE NOS CENÁRIOS)</div>
+                <div class="sim-tabs">
+                  <button class="sim-tab" data-kits="24" type="button">24 kits · Equilíbrio</button>
+                  <button class="sim-tab active" data-kits="30" type="button">30 kits · Base</button>
+                  <button class="sim-tab" data-kits="50" type="button">50 kits · Escala</button>
+                  <button class="sim-tab" data-kits="100" type="button">100 kits · Expansão</button>
+                </div>
+              </div>
+
+              <div class="sim-output">
+                <div>
+                  <div class="sim-metric-label">Faturamento</div>
+                  <div class="sim-metric-val" id="sim-rev">R$ 45.000</div>
+                </div>
+                <div>
+                  <div class="sim-metric-label">Margem Bruta</div>
+                  <div class="sim-metric-val" id="sim-margin">R$ 15.000</div>
+                </div>
+                <div>
+                  <div class="sim-metric-label">Lucro Líquido</div>
+                  <div class="sim-metric-val profit" id="sim-net">+R$ 3.400</div>
+                </div>
+              </div>
+
+              <div class="sim-note" id="sim-note">
+                Cenário conservador do 1º ano (~2,5 kits/mês): operação já lucrativa e caixa positivo após pagar toda a estrutura.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SLIDE 10 — PÚBLICO-ALVO & GO-TO-MARKET
+         ===================================================================== -->
+    <section class="slide" id="slide-publico"
+      data-section="09 / PÚBLICO-ALVO"
+      data-title="Para quem a VANTS foi feita"
+      data-notes="Público-alvo (1,5 min): deixe claro o foco comercial em 3 ondas — primeiro B2B técnico (maior ticket e dor imediata), depois escolas/feiras (volume e marca) e por fim expansão em reabilitação.">
+      <div class="slide-inner">
+        <div class="slide-head anim d1">
+          <div class="eyebrow">09 · Mercado &amp; Segmentação</div>
+          <h2 class="slide-title">Para quem a <span class="grad">VANTS Robotics</span> foi feita.</h2>
+          <p class="slide-subtitle">Estratégia em três frentes de crescimento com foco inicial em vendas B2B institucionais.</p>
+        </div>
+
+        <div class="audience-grid">
+          <div class="card highlight audience-card anim d2">
+            <div>
+              <div class="card-kicker">01 · FOCO PRINCIPAL</div>
+              <div class="card-title">Ensino Técnico &amp; Laboratórios</div>
+              <ul class="topic-list">
+                <li>Instituições de robótica, automação, eletrônica e TI.</li>
+                <li>Equipamento acessível para multiplicar bancadas práticas.</li>
+                <li>Código aberto em Python para customização completa.</li>
+              </ul>
+            </div>
+            <div class="value-pill">Proposta de valor: baixo custo + manutenção simples</div>
+          </div>
+
+          <div class="card audience-card anim d3">
+            <div>
+              <div class="card-kicker">02 · EDUCAÇÃO &amp; EVENTOS</div>
+              <div class="card-title">Escolas, Oficinas &amp; Feiras Tech</div>
+              <ul class="topic-list">
+                <li>Ensino básico, programas STEM e mostras de inovação.</li>
+                <li>Demonstrações interativas que prendem a atenção do público.</li>
+                <li>Aprendizado lúdico por gestos, voz offline e jogos.</li>
+              </ul>
+            </div>
+            <div class="value-pill">Proposta de valor: engajamento imediato e lúdico</div>
+          </div>
+
+          <div class="card audience-card anim d4">
+            <div>
+              <div class="card-kicker">03 · EXPANSÃO FUTURA</div>
+              <div class="card-title">Saúde, Reabilitação &amp; Lazer</div>
+              <ul class="topic-list">
+                <li>Apoio lúdico e motor para reabilitação infantil e fisioterapia.</li>
+                <li>Centros de pesquisa e projetos de tecnologia assistiva.</li>
+                <li>Monitoramento 3D de movimentos sem vestíveis caros.</li>
+              </ul>
+            </div>
+            <div class="value-pill">Proposta de valor: leitura 3D sem sensores no corpo</div>
+          </div>
+        </div>
+
+        <div class="bottom-callout anim d5">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--accent-cyan);flex-shrink:0;"><path d="M20 7h-9"/><path d="M14 17H5"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/></svg>
+          <span><strong>Modelo Go-to-Market (B2B):</strong> venda direta do kit pronto + implantação orientada + suporte para expansão de laboratórios.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SLIDE 11 — APLICAÇÕES FUTURAS & DIFERENCIAIS
+         ===================================================================== -->
+    <section class="slide" id="slide-futuro"
+      data-section="10 / EXPANSÃO"
+      data-title="Expansão e diferenciais competitivos"
+      data-notes="Futuro e diferenciais (1,5 min): mostre que a base tecnológica (visão 3D + voz + IA + hardware modular) abre 4 grandes verticais sem precisar reescrever o produto do zero.">
+      <div class="slide-inner">
+        <div class="slide-head anim d1">
+          <div class="eyebrow">10 · Visão de Futuro</div>
+          <h2 class="slide-title">Uma plataforma. <span class="grad">Quatro frentes de escala.</span></h2>
+          <p class="slide-subtitle">A mesma arquitetura de visão, voz e atuação pronta para evoluir em mercados de alto impacto.</p>
+        </div>
+
+        <div class="future-grid">
+          <div class="card future-card anim d2">
+            <div class="future-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+            </div>
+            <div class="card-title">Educação &amp; Inclusão</div>
+            <ul class="topic-list">
+              <li>Aulas práticas de robótica e programação.</li>
+              <li>Ensino interativo de Libras por gestos e voz.</li>
+            </ul>
+          </div>
+
+          <div class="card future-card anim d3">
+            <div class="future-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+            </div>
+            <div class="card-title">Fisioterapia</div>
+            <ul class="topic-list">
+              <li>Exercícios guiados com leitura 3D dos dedos.</li>
+              <li>Acompanhamento visual da evolução motora.</li>
+            </ul>
+          </div>
+
+          <div class="card future-card anim d4">
+            <div class="future-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M2 12h20"/><circle cx="12" cy="12" r="9"/></svg>
+            </div>
+            <div class="card-title">Apoio Clínico</div>
+            <ul class="topic-list">
+              <li>Simulação e treinamento técnico assistido.</li>
+              <li>Base para teleoperação precisa à distância.</li>
+            </ul>
+          </div>
+
+          <div class="card future-card anim d5">
+            <div class="future-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 11V6a2 2 0 0 0-2-2 2 2 0 0 0-2 2"/><path d="M14 10V4a2 2 0 0 0-2-2 2 2 0 0 0-2 2v6"/><path d="M10 10.5V6a2 2 0 0 0-2-2 2 2 0 0 0-2 2v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg>
+            </div>
+            <div class="card-title">Auxílio Diário</div>
+            <ul class="topic-list">
+              <li>Assistente robótico por voz e câmera.</li>
+              <li>Apoio prático para mobilidade reduzida.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="diff-strip anim d6">
+          <div class="diff-item">
+            <strong>Sem luva nem sensor</strong>
+            <span>Só webcam comum + IA local</span>
+          </div>
+          <div class="diff-item">
+            <strong>100% Modular</strong>
+            <span>Controla mão, braço ou cabeça</span>
+          </div>
+          <div class="diff-item">
+            <strong>Fração do custo</strong>
+            <span>Impressão 3D + software livre</span>
+          </div>
+          <div class="diff-item">
+            <strong>Opera offline</strong>
+            <span>Zero dependência de internet</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SLIDE 12 — TIME & DEMONSTRAÇÃO AO VIVO
+         ===================================================================== -->
+    <section class="slide" id="slide-encerramento"
+      data-section="11 / TIME & DEMO"
+      data-title="Time VANTS & Demonstração"
+      data-notes="Encerramento (1 min): apresente os 9 fundadores da VANTS Robotics, reforce os próximos passos e convide todos para a demonstração ao vivo do robô!">
+      <div class="slide-inner">
+        <div class="closing-grid">
+          <div style="display:flex; flex-direction:column; gap:18px;">
+            <div class="slide-head anim d1">
+              <div class="eyebrow">11 · Time &amp; Próximos Passos</div>
+              <h2 class="slide-title">VANTS Robotics.<br /><span class="grad">Do gesto à realidade.</span></h2>
+            </div>
+
+            <div class="card anim d2">
+              <div class="card-kicker">ROADMAP DE EVOLUÇÃO</div>
+              <ul class="topic-list">
+                <li><strong>Entregue:</strong> mão robótica funcional em Python com visão 3D, voz offline, modos interativos e parada segura.</li>
+                <li><strong>Próximo passo:</strong> refino de calibração dos 5 dedos e integração completa da cabeça humanoide.</li>
+                <li><strong>Meta:</strong> pilotos em laboratórios, feiras tecnológicas e primeiras implantações B2B.</li>
+              </ul>
+            </div>
+
+            <div class="anim d3">
+              <div class="card-kicker" style="margin-bottom:8px;">TIME FUNDADOR · VANTS ROBOTICS</div>
+              <div class="team-grid">
+                <div class="member-pill"><span class="member-idx">01</span><span class="member-name">Alberto</span></div>
+                <div class="member-pill"><span class="member-idx">02</span><span class="member-name">Apollo</span></div>
+                <div class="member-pill"><span class="member-idx">03</span><span class="member-name">Bryan</span></div>
+                <div class="member-pill"><span class="member-idx">04</span><span class="member-name">Fabricio</span></div>
+                <div class="member-pill"><span class="member-idx">05</span><span class="member-name">Franco</span></div>
+                <div class="member-pill"><span class="member-idx">06</span><span class="member-name">Márcio</span></div>
+                <div class="member-pill"><span class="member-idx">07</span><span class="member-name">Murilo</span></div>
+                <div class="member-pill"><span class="member-idx">08</span><span class="member-name">Pedro</span></div>
+                <div class="member-pill"><span class="member-idx">09</span><span class="member-name">Vinicius</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="closing-visual anim d4">
+            <img src="assets/closing_hand.jpg" alt="VANTS Robotics — Mão Robótica" />
+            <div class="closing-visual-badge">
+              <div>
+                <strong>Obrigado!</strong>
+                <div style="font-size:12.5px; color:var(--text-secondary); margin-top:2px;">Dúvidas e demonstração ao vivo</div>
+              </div>
+              <span>LIVE DEMO →</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Minimalist Bottom Navigation Dock -->
+  <footer class="deck-dock">
+    <div class="dock-left">
+      <span>VANTS ROBOTICS · 2026</span>
+    </div>
+    <div class="dock-controls">
+      <button class="dock-btn" id="btn-prev" type="button" title="Slide anterior (←)">←</button>
+      <span class="dock-counter" id="dock-counter">01 / 12</span>
+      <button class="dock-btn" id="btn-next" type="button" title="Próximo slide (→)">→</button>
+      <span class="dock-divider"></span>
+      <button class="dock-btn" id="btn-overview" type="button" title="Visão geral dos slides (O)">Índice</button>
+      <button class="dock-btn" id="btn-notes" type="button" title="Notas e cronômetro do apresentador (P)">Notas</button>
+      <button class="dock-btn" id="btn-fullscreen" type="button" title="Tela cheia (F)">⛶</button>
+    </div>
+  </footer>
+
+  <!-- Presenter Notes + Live Timer Drawer (P) -->
+  <aside class="notes-drawer" id="notes-drawer" aria-label="Notas do apresentador">
+    <div class="notes-top">
+      <span>ROTEIRO DO SLIDE</span>
+      <span id="notes-timer">⏱ 00:00</span>
+    </div>
+    <div class="notes-body" id="notes-body"></div>
+  </aside>
+
+  <!-- Slide Overview Grid Modal (O) -->
+  <div class="modal-backdrop" id="overview-modal" role="dialog" aria-label="Índice de slides">
+    <div class="overview-panel">
+      <div class="overview-header">
+        <div>
+          <div class="eyebrow">NAVEGAÇÃO RÁPIDA</div>
+          <h3 class="slide-title" style="font-size:26px;">Todos os 12 slides — VANTS Robotics</h3>
+        </div>
+        <button class="btn-ghost" id="btn-close-overview" type="button">Fechar (Esc)</button>
+      </div>
+      <div class="overview-grid" id="overview-grid"></div>
+    </div>
+  </div>
+
+  <!-- Photo Zoom Lightbox -->
+  <div class="modal-backdrop" id="lightbox-modal" role="dialog" aria-label="Imagem ampliada" style="cursor:zoom-out;">
+    <img class="lightbox-img" id="lightbox-img" src="" alt="" />
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
